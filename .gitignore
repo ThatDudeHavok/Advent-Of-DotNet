@@ -1,4 +1,94 @@
-# C# auto generated
+# ======================================================================
+# Ignore Advent of Code Inputs
+# ======================================================================
+    [Ii]nputs/*
 
-obj/
-bin/
+# =======================================================================
+# .NET COMPILER, BUILD, & TEST OUTPUTS
+# =======================================================================
+# Contains compiled binaries (.dll, .exe) and debug files (.pdb)
+[Bb]in/
+
+# Contains temporary compilation artifacts and dependency cache manifests
+[Oo]bj/
+
+# Generated automatically by 'dotnet test' to store test outcome logs
+TestResults/
+
+# XML test result files generated when running 'dotnet test --logger trx'
+*.trx
+
+# Code coverage reports generated during code analysis runs
+*.coverage
+
+
+# =======================================================================
+# VS CODE CONFIGURATIONS & JUNK
+# =======================================================================
+# Ignore your workspace settings, local launch tasks, and debugger paths
+.vscode/
+
+# Ignore C# Dev Kit extension caches and omnisharp logs
+.history/
+.ionide/
+
+
+# =======================================================================
+# PROJECT & SOLUTION USER PREFERENCES
+# =======================================================================
+# Stores individual developer window layouts and local settings
+*.user
+*.sln.docstates
+
+
+
+
+# =======================================================================
+# Below is another .gitignore version to look at that would allow
+# team members to share debugging setups.
+# =======================================================================
+# =======================================================================
+# .NET COMPILER, BUILD, & TEST OUTPUTS
+# =======================================================================
+# Contains compiled binaries (.dll, .exe) and debug files (.pdb)
+# [Bb]in/
+
+# # Contains temporary compilation artifacts and dependency cache manifests
+# [Oo]bj/
+
+# # Generated automatically by 'dotnet test' to store test outcome logs
+# TestResults/
+
+# # XML test result files generated when running 'dotnet test --logger trx'
+# *.trx
+
+# # Code coverage reports generated during code analysis runs
+# *.coverage
+
+
+# # =======================================================================
+# # VS CODE CONFIGURATIONS (WITH TEAM SHARING)
+# # =======================================================================
+# # 1. Ignore the entire VS Code configuration directory by default
+# .vscode/
+
+# # 2. Whitelist shared debug targets and build tasks for the team
+# !.vscode/launch.json
+# !.vscode/tasks.json
+
+# # 3. Explicitly ignore individual, private UI state settings
+# .vscode/settings.json
+# .vscode/workspace.code-workspace
+
+# # Ignore extension log histories and temporary developer caches
+# .history/
+# .ionide/
+
+
+# # =======================================================================
+# # PROJECT & SOLUTION USER PREFERENCES
+# # =======================================================================
+# # Stores individual developer window layouts and local settings
+# *.user
+# *.sln.docstates
+
