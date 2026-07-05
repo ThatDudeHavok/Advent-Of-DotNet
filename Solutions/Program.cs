@@ -1,4 +1,4 @@
-﻿namespace Advent_Of_DotNet;
+﻿namespace AdventOfDotNet;
 
 class Program
 {
