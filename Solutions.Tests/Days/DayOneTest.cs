@@ -35,4 +35,20 @@ public class DayOneSolution
         );
         Assert.Equal("Invalid Character.", exception.Message);
     }
+
+    [Theory]
+    [InlineData("((()))", 0)]
+    [InlineData("(((())", 2)]
+    [InlineData("))))(())", -4)]
+    [InlineData("(()((()()))))", -1)]
+    public void CheckPart01Solutions_ReturnsCorrectAmount(
+        string validInput,
+        int validTotal
+    )
+    {
+        var solver = new Day01Solver();
+        var solution = solver.SolvePart01(validInput);
+
+        Assert.Equal(validTotal, solution);    
+    }
 }

@@ -23,7 +23,6 @@ public class Day01Solver
             throw new ArgumentException("Invalid Character.");
         }
 
-        Console.WriteLine(puzzleInput);
         return finalValue;
 
     }
