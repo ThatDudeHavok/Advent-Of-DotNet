@@ -22,9 +22,7 @@ public class Day01Solver
             }
             throw new ArgumentException("Invalid Character.");
         }
-
         return finalValue;
-
     }
 
     public int SovlePart02(string puzzleInput)
@@ -40,7 +38,7 @@ public class Day01Solver
             };
             if(finalValue < 0)
             {
-                return i;
+                return i + 1;
             }
         }
         return 0;

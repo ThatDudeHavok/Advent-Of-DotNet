@@ -11,12 +11,11 @@ class Program
         var solver = new Day01Solver();
         var input = processor.ReadFileToString("./Inputs/DayInput01.txt");
         // var solution = solver.SolvePart01(input);
-        var solution = solver.SovlePart02("(()))((()))");
+        var solution = solver.SovlePart02(input);
         Console.WriteLine(solution);
 
         // Eventually create a dictionary for all the possible days of the
         // month with a for loop. Just don't want to do it right now.
-
         // TODO!!!!!!!!::::::
         // look into C#'s relfection system to dynamically set method names
         // also consider using a dictionary to scope allowed inputs.

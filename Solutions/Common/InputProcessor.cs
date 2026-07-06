@@ -21,7 +21,6 @@ public class InputProcessor : IInputProcessor
         {
             throw new FileNotFoundException($"The file '{filePath}' does not exist.");
         }
-
         return File.ReadAllText(filePath);
     }
 
