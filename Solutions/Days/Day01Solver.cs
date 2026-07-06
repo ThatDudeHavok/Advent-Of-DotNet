@@ -30,25 +30,19 @@ public class Day01Solver
     public int SovlePart02(string puzzleInput)
     {
         int finalValue = 0;
-        int enteredBasementAt = 0;
-        for(var i = 0; i < puzzleInput.Count(); i++)
+        for(var i = 0; i < puzzleInput.Length; i++)
         {
-            if(puzzleInput[i] == '(')
+            finalValue += puzzleInput[i] switch
             {
-                finalValue++;
-                continue;
+                '(' => 1,
+                ')' => -1,
+                _ => throw new ArgumentException("Invalid Character. Must be '(' or ')'")
+            };
+            if(finalValue < 0)
+            {
+                return i;
             }
-            if(puzzleInput[i] == ')') {
-                finalValue--;
-                if(finalValue < 0) 
-                {
-                    enteredBasementAt = i;
-                    break;
-                }
-                continue;
-            }
-            throw new ArgumentException("Invalid Character.");
         }
-        return enteredBasementAt + 1;
+        return 0;
     }
 }
