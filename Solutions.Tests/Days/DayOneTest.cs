@@ -51,4 +51,18 @@ public class DayOneSolution
 
         Assert.Equal(validTotal, solution);    
     }
+
+    [Theory]
+    [InlineData("())", 3)]
+    [InlineData("(())(()))", 9)]
+    [InlineData("(()))((()))", 5)]
+    public void Part01Solution_ReturnWhenEntersBasement(
+        string validInput,
+        int expectedEntracePosition
+    )
+    {
+        var solver = new Day01Solver();
+        var solution = solver.SovlePart02(validInput);
+        Assert.Equal(expectedEntracePosition, solution);
+    }
 }
