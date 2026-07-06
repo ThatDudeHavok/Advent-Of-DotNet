@@ -2,14 +2,22 @@ namespace Solutions;
 
 public class Day01Solver
 {
-    readonly private IInputProcessor _readerUtility;
-    public Day01Solver(IInputProcessor readerUtility)
+    public int SolvePart01(string puzzleInput)
     {
-        _readerUtility = readerUtility;
-    }
+        int finalValue = 0;
 
-    public int SolvePart01()
-    {
-        
+        foreach(char c in puzzleInput)
+        {
+            if(c == '(')
+            {
+                finalValue++;
+            } else {
+                finalValue--;
+            }
+        }
+
+        Console.WriteLine(puzzleInput);
+        return finalValue;
+
     }
 }
