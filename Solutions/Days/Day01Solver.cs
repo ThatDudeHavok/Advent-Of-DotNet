@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace Solutions;
 
 public class Day01Solver
@@ -8,12 +10,17 @@ public class Day01Solver
 
         foreach(char c in puzzleInput)
         {
+            
             if(c == '(')
             {
                 finalValue++;
-            } else {
+                continue;
+            } 
+            if(c== ')') {
                 finalValue--;
+                continue;
             }
+            throw new ArgumentException("Invalid Character.");
         }
 
         Console.WriteLine(puzzleInput);
