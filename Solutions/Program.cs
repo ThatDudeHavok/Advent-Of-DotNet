@@ -11,7 +11,7 @@ class Program
         var solver = new Day02Solver();
         var input = processor.ReadFileToStringList("./Inputs/DayInput02.txt");
         // var solution = solver.SolvePart01(input);
-        var solution = solver.SolvePart01(input);
+        var solution = solver.SolvePart02(input);
         Console.WriteLine(solution);
 
         // Eventually create a dictionary for all the possible days of the
