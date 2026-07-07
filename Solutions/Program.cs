@@ -8,10 +8,10 @@ class Program
     static void Main(string[] args)
     {
         var processor = new InputProcessor();
-        var solver = new Day01Solver();
-        var input = processor.ReadFileToString("./Inputs/DayInput01.txt");
+        var solver = new Day02Solver();
+        var input = processor.ReadFileToStringList("./Inputs/DayInput02.txt");
         // var solution = solver.SolvePart01(input);
-        var solution = solver.SovlePart02(input);
+        var solution = solver.SolvePart01(input);
         Console.WriteLine(solution);
 
         // Eventually create a dictionary for all the possible days of the
