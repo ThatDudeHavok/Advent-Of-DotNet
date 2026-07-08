@@ -48,13 +48,6 @@ class Program
             
         }
 
-        // int integerAnswer = providedDay switch
-        // {
-        //     providedDay == "01" => {
-        //         var solver = new Day01Solver();
-        //     }
-        // };
-
 
         // structures de
         // Eventually create a dictionary for all the possible days of the
