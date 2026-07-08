@@ -1,5 +1,5 @@
 namespace Solutions;
-public class DayOneSolution
+public class Day01SolverTests
 {
     [Fact]
     public void ConfirmPart01Fundimentals_OpenParen_ReturnsOne()
