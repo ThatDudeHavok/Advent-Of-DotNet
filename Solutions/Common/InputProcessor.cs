@@ -5,41 +5,41 @@ namespace Solutions;
 
 public interface IInputProcessor
 {
-    string ReadFileToString(string leadingZeroDayNum);
-    List<string> ReadFileToStringList(string leadingZeroDayNum);
+    string ReadFileToString(string day);
+    List<string> ReadFileToStringList(string day);
 }
 
 public class InputProcessor : IInputProcessor
 {
-    public string ReadFileToString(string leadingZeroDayNum)
+    public string ReadFileToString(string day)
     {
         // This will allow me to run commands like
         // dotnet run --project ./Solutions/Solutions.csproj
         // and keep consistancy regardless of where the application executes from
-        // var filePath = Path.Combine(AppContext.BaseDirectory, leadingZeroDayNum);
-        return File.ReadAllText(GetAbsolutePath(leadingZeroDayNum));
+        // var filePath = Path.Combine(AppContext.BaseDirectory, day);
+        return File.ReadAllText(GetAbsolutePath(day));
     }
 
-    public List<string> ReadFileToStringList(string leadingZeroDayNum)
+    public List<string> ReadFileToStringList(string day)
     {
-        // return File.ReadAllLines(GetAbsolutePath(leadingZeroDayNum)).ToList();
-        // List<string> lines = [.. File.ReadLines(GetAbsolutePath(leadingZeroDayNum))];
-        return [.. File.ReadLines(GetAbsolutePath(leadingZeroDayNum))];
+        // return File.ReadAllLines(GetAbsolutePath(day)).ToList();
+        // List<string> lines = [.. File.ReadLines(GetAbsolutePath(day))];
+        return [.. File.ReadLines(GetAbsolutePath(day))];
     }
 
-    private string GetAbsolutePath(string leadingZeroDayNum)
+    private string GetAbsolutePath(string day)
     {
         
-        if(leadingZeroDayNum.Length != 2)
+        if(day.Length != 2)
         {
             throw new ArgumentException(
-                $"Day contains more than two characters {leadingZeroDayNum}"
+                $"Day contains more than two characters {day}"
             );
         }
         var absolutePath = Path.Combine(
             AppContext.BaseDirectory, 
             "Inputs/",
-            $"DayInput{leadingZeroDayNum}.txt"
+            $"DayInput{day}.txt"
         );
         if (!File.Exists(absolutePath))
         {
