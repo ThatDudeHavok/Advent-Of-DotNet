@@ -8,11 +8,46 @@ class Program
     static void Main(string[] args)
     {
         var processor = new InputProcessor();
-        var solver = new Day02Solver();
-        var input = processor.ReadFileToStringList("./Inputs/DayInput02.txt");
-        // var solution = solver.SolvePart01(input);
-        var solution = solver.SolvePart02(input);
-        Console.WriteLine(solution);
+        // var solver = new Day02Solver();
+        // var input = processor.ReadFileToStringList("./Inputs/DayInput02.txt");
+        // // var solution = solver.SolvePart01(input);
+        // var solutidddddddddddddddddddddddon = solver.SolvePart02(input);
+        // bool solutionFound; // Not all challenges return the same data type
+        // Console.WriteLine(solution);
+
+        if(args.Length == 0)
+        {
+            Console.WriteLine("Provide specific day in XX format");
+            return;
+        }
+
+        string providedDay = args[0];
+        switch(providedDay)
+        {
+            case "01":
+                var day01Input = processor.ReadFileToString(providedDay);
+                Console.WriteLine(
+                    $"Day 01, Part01 Solution: {new Day01Solver().SolvePart01(day01Input)}"
+                );
+                Console.WriteLine(
+                    $"Day 01, Part02 Solution: {new Day01Solver().SovlePart02(day01Input)}"
+                );
+                break;
+            case "02":
+                var day02Input = processor.ReadFileToStringList(providedDay);
+                Console.WriteLine(
+                    $"Day 02, Part02 Solution: {new Day02Solver().SolvePart01(day02Input)}"
+                );
+                Console.WriteLine(
+                    $"Day 02, Part02 Solution: {new Day02Solver().SolvePart02(day02Input)}"
+                );
+                break;
+            default:
+                Console.WriteLine("Day provided has not been solved for");
+                break;
+            
+        }
+
 
         // structures de
         // Eventually create a dictionary for all the possible days of the

@@ -5,35 +5,47 @@ namespace Solutions;
 
 public interface IInputProcessor
 {
-    string ReadFileToString(string filePath);
+    string ReadFileToString(string day);
+    List<string> ReadFileToStringList(string day);
 }
 
 public class InputProcessor : IInputProcessor
 {
-    public string ReadFileToString(string relativePath)
+    public string ReadFileToString(string day)
     {
         // This will allow me to run commands like
         // dotnet run --project ./Solutions/Solutions.csproj
         // and keep consistancy regardless of where the application executes from
-        // var filePath = Path.Combine(AppContext.BaseDirectory, relativePath);
-        return File.ReadAllText(GetAbsolutePath(relativePath));
+        // var filePath = Path.Combine(AppContext.BaseDirectory, day);
+        return File.ReadAllText(GetAbsolutePath(day));
     }
 
-    public List<string> ReadFileToStringList(string relativePath)
+    public List<string> ReadFileToStringList(string day)
     {
-        // return File.ReadAllLines(GetAbsolutePath(relativePath)).ToList();
-        // List<string> lines = [.. File.ReadLines(GetAbsolutePath(relativePath))];
-        return [.. File.ReadLines(GetAbsolutePath(relativePath))];
+        // return File.ReadAllLines(GetAbsolutePath(day)).ToList();
+        // List<string> lines = [.. File.ReadLines(GetAbsolutePath(day))];
+        return [.. File.ReadLines(GetAbsolutePath(day))];
     }
 
-    private string GetAbsolutePath(string relativePath)
+    private string GetAbsolutePath(string day)
     {
         
-        // consider modification so that only parameter passed is the day number
-        var absolutePath = Path.Combine(AppContext.BaseDirectory, relativePath);
+        if(day.Length != 2)
+        {
+            throw new ArgumentException(
+                $"Day contains more than two characters {day}"
+            );
+        }
+        var absolutePath = Path.Combine(
+            AppContext.BaseDirectory, 
+            "Inputs/",
+            $"DayInput{day}.txt"
+        );
         if (!File.Exists(absolutePath))
         {
-            throw new FileNotFoundException($"The file '{absolutePath}' does not exist.");
+            throw new FileNotFoundException(
+                $"The file '{absolutePath}' does not exist."
+            );
         }
         return absolutePath;
     }
