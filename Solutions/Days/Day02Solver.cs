@@ -38,6 +38,7 @@ public class Day02Solver
             // requiredRibbonFeet += dimensions[0] * dimensions[1] * dimensions[2];
             // requiredRibbonFeet += dimensions[0] + dimensions[0] + dimensions[1] + dimensions[1];
         }
+        throw new Exception("it's fucked, coming back later saving this for the lates of ers");
         return requiredRibbonFeet;
 
     }
