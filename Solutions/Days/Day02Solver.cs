@@ -33,12 +33,11 @@ public class Day02Solver
 
             int totalForBow = dimensions[0] * dimensions[1] * dimensions[2];
             int totalForWrapping = dimensions[0] + dimensions[0] + dimensions[1] + dimensions[1];
-            requiredRibbonFeet += totalForWrapping + totalForWrapping;
+            requiredRibbonFeet += totalForBow + totalForWrapping;
 
             // requiredRibbonFeet += dimensions[0] * dimensions[1] * dimensions[2];
             // requiredRibbonFeet += dimensions[0] + dimensions[0] + dimensions[1] + dimensions[1];
         }
-        throw new Exception("it's fucked, coming back later saving this for the lates of ers");
         return requiredRibbonFeet;
 
     }

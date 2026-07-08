@@ -14,6 +14,7 @@ class Program
         var solution = solver.SolvePart02(input);
         Console.WriteLine(solution);
 
+        // structures de
         // Eventually create a dictionary for all the possible days of the
         // month with a for loop. Just don't want to do it right now.
         // TODO!!!!!!!!::::::

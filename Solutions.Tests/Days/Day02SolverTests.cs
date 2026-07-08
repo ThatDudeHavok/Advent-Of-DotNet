@@ -22,6 +22,8 @@ public class Day02SolverTests
     public static TheoryData<List<string>, int> RibbonVolumData =>
         new TheoryData<List<string>, int>
         {
+            {new List<string>(){"2x3x4"}, 34},
+            {new List<string>(){"1x1x10"}, 14},
             {new List<string>(){"15x3x4", "2x20x5", "6x6x8"}, 720},
             {new List<string>(){"8x2x5", "3x9x4", "2x5x11"}, 340},
             {new List<string>(){"14x4x6","5x13x5","4x7x12",}, 1059},
@@ -63,7 +65,10 @@ public class Day02SolverTests
     {
         var solver = new Day02Solver();
         var ribbonTotals = solver.SolvePart02(giftDimensions);
-        Assert.Equal(totalReqRibbon, ribbonTotals);
+        Assert.Equal(
+            totalReqRibbon,
+            ribbonTotals
+        );
     }
     
 }
