@@ -50,6 +50,14 @@ public class Day03Solver
 
         for(var i = 0; i < input.Length; i++)
         {
+
+            throw new NotImplementedException("read over the important text below");
+            // IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT
+            // Misunderstood the problem. track if any santa has entered a house
+            // and count that once. Do NOT count for each santa. If real and
+            // and robo enter the same house it only counts as one time instead
+            // of counting as two
+            // IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT
             Santa workingSanta;
             var direction = input[i];
             if(i % 2 == 0)
