@@ -7,28 +7,42 @@ public class Day03Solver
         // if they don't exist increment the solution counter
 
         Dictionary<(int x, int y), bool> map = new Dictionary<(int x, int y), bool>();
+        var coords = (x: 0,y: 0);
         int solutionCounter = 1;
-        int xCoord = 0;
-        int yCoord = 0;
         bool wasVisited;
-        map.Add((xCoord, yCoord), true);
+        map.Add(coords, true);
 
         foreach(char movement in input)
         {
+            coords = updatedSantaPosition(coords, movement);
+            wasVisited = map.ContainsKey(coords);
+
+            if(!wasVisited)
+            {
+                map.Add(coords, true);
+                solutionCounter++;
+            }
+        }
+        return solutionCounter;
+    }
+
+    public int SovlePart02(string input)
+    {
+        throw new NotImplementedException();
+    }
+
+    private (int x, int y) updatedSantaPosition((int x, int y) coords, char movement)
+    {
             switch(movement)
             {
                 case '<':
-                    xCoord--;
-                    break;
+                    return (coords.x - 1, coords.y);
                 case '^':
-                    yCoord++;
-                    break;
+                    return (coords.x, coords.y + 1);
                 case '>':
-                    xCoord++;
-                    break;
+                    return (coords.x + 1, coords.y);
                 case 'v':
-                    yCoord--;
-                    break;
+                    return (coords.x, coords.y - 1);
                 default:
                     throw new ArgumentException(
                         $"Invalid path step provided:\n" +
@@ -36,14 +50,6 @@ public class Day03Solver
                         "Expecting: <, ^, >, v"
                     );
             }
-            wasVisited = map.ContainsKey((xCoord, yCoord));
-            if(!wasVisited)
-            {
-                map.Add((xCoord, yCoord), true);
-                solutionCounter++;
-            }
-        }
-        return solutionCounter;
     }
 
 }
