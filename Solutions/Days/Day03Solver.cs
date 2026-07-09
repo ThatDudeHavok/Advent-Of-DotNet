@@ -1,5 +1,6 @@
 using System.Data.Common;
 using System.Data.SqlTypes;
+using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography.X509Certificates;
 
@@ -17,120 +18,71 @@ public class Day03Solver
 {
     public int SolvePart01(string input)
     {
-        // Use dictionary to track each xy cordinate passed.
-        // if they don't exist increment the solution counter
-
-        Dictionary<(int x, int y), bool> map = new Dictionary<(int x, int y), bool>();
-        var coords = (x: 0,y: 0);
         int solutionCounter = 1;
-        bool wasVisited;
-        map.Add(coords, true);
+
+        var santa = new Coordinate(X: 0,Y: 0);
+
+        HashSet<Coordinate> map = new HashSet<Coordinate>()
+        {
+            new Coordinate(X: 0, Y:0)
+        };
 
         foreach(char movement in input)
         {
-            coords = updatedSantaPosition(coords, movement);
-            wasVisited = map.ContainsKey(coords);
+            santa = updatedSantaPosition(santa, movement);
 
-            if(!wasVisited)
-            {
-                map.Add(coords, true);
-                solutionCounter++;
-            }
+            if(map.Add(santa)) solutionCounter++;
         }
         return solutionCounter;
     }
 
-    public int SovlePart02(string input)
+    public int SolvePart02(string input)
     {
         var solutionCounter = 1;
-        var realSanta = new Santa();
-        var roboSanta = new Santa();
 
-        Dictionary<Coordinate, List<Guid>> map = new Dictionary<Coordinate, List<Guid>>();
+        var realSantaLocation = new Coordinate(X: 0, Y: 0);
+        var roboSantaLocation = new Coordinate(X: 0, Y: 0);
+
+
+        HashSet<Coordinate> deliveries = new HashSet<Coordinate>()
+        {
+            new Coordinate(X: 0, Y: 0)
+        };
 
         for(var i = 0; i < input.Length; i++)
         {
-
-            throw new NotImplementedException("read over the important text below");
-            // IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT
-            // Misunderstood the problem. track if any santa has entered a house
-            // and count that once. Do NOT count for each santa. If real and
-            // and robo enter the same house it only counts as one time instead
-            // of counting as two
-            // IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT IMPORTANT
-            Santa workingSanta;
             var direction = input[i];
             if(i % 2 == 0)
             {
-                workingSanta = realSanta;
+                realSantaLocation = updatedSantaPosition(realSantaLocation, direction);
+                if(deliveries.Add(realSantaLocation)) solutionCounter++;
             } else {
-                workingSanta = roboSanta;
-            }
-            workingSanta.UpdatePosition(direction);
-            if(map.TryGetValue(workingSanta.Position, out var visitors))
-            {
-                if(!visitors.Contains(workingSanta.Id))
-                {
-                    visitors.Add(workingSanta.Id);
-                    solutionCounter++;
-                }
-            } else {
-                map.Add(workingSanta.Position, new List<Guid>() {workingSanta.Id});
+                roboSantaLocation = updatedSantaPosition(roboSantaLocation, direction);
+                if(deliveries.Add(roboSantaLocation)) solutionCounter++;
             }
         }
         return solutionCounter;
     }
 
-    private (int x, int y) updatedSantaPosition((int x, int y) coords, char movement)
+    private Coordinate updatedSantaPosition(Coordinate coords, char movement)
     {
-            switch(movement)
-            {
-                case '<':
-                    return (coords.x - 1, coords.y);
-                case '^':
-                    return (coords.x, coords.y + 1);
-                case '>':
-                    return (coords.x + 1, coords.y);
-                case 'v':
-                    return (coords.x, coords.y - 1);
-                default:
-                    throw new ArgumentException(
-                        $"Invalid path step provided:\n" +
-                        $"Given: {movement}\n" +
-                        "Expecting: <, ^, >, v"
-                    );
-            }
-    }
-
-}
-
-public class Santa
-{
-    public Coordinate Position {get;set;} = new Coordinate(X: 0, Y: 0);
-    public Guid Id {get;} = Guid.NewGuid();
-
-    public void UpdatePosition(char direction)
-    {
-        switch(direction)
+        switch(movement)
         {
             case '<':
-                Position = Position.moveWest();
-                break;
+                return coords.moveWest();
             case '^':
-                Position = Position.moveNorth();
-                break;
+                return coords.moveNorth();
             case '>':
-                Position = Position.moveEast();
-                break;
+                return coords.moveEast();
             case 'v':
-                Position = Position.moveSouth();
-                break;
+                return coords.moveSouth();
             default:
                 throw new ArgumentException(
                     $"Invalid path step provided:\n" +
-                    $"Given: {direction}\n" +
+                    $"Given: {movement}\n" +
                     "Expecting: <, ^, >, v"
                 );
         }
     }
+
 }

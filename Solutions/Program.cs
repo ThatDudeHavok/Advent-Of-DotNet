@@ -47,9 +47,9 @@ class Program
                 Console.WriteLine(
                     $"Day 03, Part01 Solution: {new Day03Solver().SolvePart01(day03Input)}"
                 );
-                // Console.WriteLine(
-                //     $"Day 03, Part02 Solution: {new Day03Solver().SolvePart02(day03Input)}"
-                // );
+                Console.WriteLine(
+                    $"Day 03, Part02 Solution: {new Day03Solver().SolvePart02(day03Input)}"
+                );
                 break;
             default:
                 Console.WriteLine("Day provided has not been solved for");

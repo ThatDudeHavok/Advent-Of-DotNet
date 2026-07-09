@@ -29,13 +29,14 @@ public class Day03SolverTests
             new Day03Solver().SolvePart01(path)
         );
     }
+
     [Theory]
     [MemberData(nameof(part02Paths))]
     public void Day03_Part02(string path, int routePlan)
     {
         Assert.Equal(
             routePlan,
-            new Day03Solver().SovlePart02(path)
+            new Day03Solver().SolvePart02(path)
         );
     }
 }
