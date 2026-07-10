@@ -7,11 +7,11 @@ public class Day04SolverTests
             {"pqrstuv", 1048970}
         };
     
-    public void Part01_ValidInputs(string key, int lowestValue)
+    public void Day04_Part01_ValidInputs(string key, int lowestValue)
     {
         Assert.Equal(
             lowestValue,
-            new Day04Solver().solvePart01(key)
+            new Day04Solver().SolvePart01(key)
         );
     }
 }
