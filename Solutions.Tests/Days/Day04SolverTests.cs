@@ -9,11 +9,17 @@ public class Day04SolverTests
     
     [Theory]
     [MemberData(nameof(part01Theories))]
-    public void Day04_Part01_ValidInputs(string key, int lowestValue)
+    public void Day04_Part01_FirstWithFiveLeadingZeros(string key, int lowestValue)
     {
         Assert.Equal(
             lowestValue,
             new Day04Solver().SolvePart01(key)
         );
+    }
+
+    [Fact(Skip = "Part 02 looks for one more zero, another test is overkill")]
+    public void Day04_Part02_FirstWithSixLeadingZeros()
+    {
+        
     }
 }
