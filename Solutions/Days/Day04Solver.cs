@@ -1,39 +1,51 @@
+using System.Net.Security;
 using System.Security.Cryptography;
 using System.Text;
+using Solutions;
 
 public class Day04Solver
 {
     public int SolvePart01(string key)
     {
-        int attemptNumber = 0;
+        return firstHashWithSpecifiedLeadingZeros(key, 5);
+    }
+
+    public int SolvePart02(string key)
+    {
+        return firstHashWithSpecifiedLeadingZeros(key, 6);
+    }
+
+    private int firstHashWithSpecifiedLeadingZeros(string key, int leadingZeroCount)
+    {
+        if(!shouldSearchContinue(HashInput(key, 0), leadingZeroCount)) return 0;
+
+        int attemptNumber = 1;
         bool findingAnswer = true;
 
         while(findingAnswer)
         {
-            byte[] hashBytes = MD5.HashData(
-                Encoding.UTF8.GetBytes($"key{attemptNumber.ToString()}")
-            );
-            // string encryptedKey = Convert.tost
-
-            // Use UTF-8 (Recommended default for web and modern apps)
-            string utf8String = Encoding.UTF8.GetString(hashBytes);
-            findingAnswer = shouldSearchContinue(utf8String);
+            string hash = HashInput(key, attemptNumber);
+            findingAnswer = shouldSearchContinue(hash, leadingZeroCount);
+            if(!findingAnswer) break;
+            attemptNumber = attemptNumber + 1;
         }
-        // // Use ASCII (For standard 7-bit English text)
-        // string asciiString = Encoding.ASCII.GetString(hashBytes);
-
-        // // Use Unicode (UTF-16)
-        // string utf16String = Encoding.Unicode.GetString(hashBytes);
 
         return attemptNumber;
     }
 
-    private bool shouldSearchContinue(string encryptedKey)
+    private bool shouldSearchContinue(string encryptedKey, int leadZeroRequired)
     {
-        for(var i = 0; i < 5; i++)
+        for(var i = 0; i < leadZeroRequired; i++)
         {
             if(encryptedKey[i] != '0') return true;
         }
         return false;
+    }
+
+    private string HashInput(string key, int attemptNumber)
+    {
+        string fullInput = key + attemptNumber;
+        return Convert.ToHexString(MD5.HashData(Encoding.UTF8.GetBytes(fullInput)));
+
     }
 }

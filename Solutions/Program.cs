@@ -51,6 +51,15 @@ class Program
                     $"Day 03, Part02 Solution: {new Day03Solver().SolvePart02(day03Input)}"
                 );
                 break;
+            case "04":
+                var Day04Input = processor.ReadFileToString(providedDay);
+                Console.WriteLine(
+                    $"Day 04, Part01 Solution: { new Day04Solver().SolvePart01(Day04Input)}"
+                );
+                Console.WriteLine(
+                    $"Day 04, Part02 Solution: { new Day04Solver().SolvePart02(Day04Input)}"
+                );
+                break;
             default:
                 Console.WriteLine("Day provided has not been solved for");
                 break;

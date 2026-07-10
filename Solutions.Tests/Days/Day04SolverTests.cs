@@ -1,12 +1,14 @@
 public class Day04SolverTests
 {
-    public static TheoryData<string, int> part01Keys =>
+    public static TheoryData<string, int> part01Theories =>
         new TheoryData<string, int>
         {
             {"abcdef", 609043},
             {"pqrstuv", 1048970}
         };
     
+    [Theory]
+    [MemberData(nameof(part01Theories))]
     public void Day04_Part01_ValidInputs(string key, int lowestValue)
     {
         Assert.Equal(
