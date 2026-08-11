@@ -39,7 +39,7 @@ public class InputProcessor : IInputProcessor
         var absolutePath = Path.Combine(
             AppContext.BaseDirectory, 
             "Inputs/",
-            $"DayInput{day}.txt"
+            $"Day{day}Input.txt"
         );
         if (!File.Exists(absolutePath))
         {
