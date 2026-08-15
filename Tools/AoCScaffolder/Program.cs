@@ -1,12 +1,18 @@
-﻿if (args.Length != 1)
+﻿if (args.Length != 2)
 {
-    Console.Error.WriteLine("Usage: AoCScaffolder <day>");
+    Console.Error.WriteLine("Usage: AoCScaffolder <day> <year>");
     return 1;
 }
 
 if (!int.TryParse(args[0], out int day))
 {
     Console.Error.WriteLine("Day must be a numeric value.");
+    return 1;
+}
+
+if(!int.TryParse(args[1], out int year))
+{
+    Console.Error.WriteLine("Year must be a numeric value.");
     return 1;
 }
 
@@ -38,13 +44,15 @@ if (!solutionFileExists)
 string solverDirectory = Path.Combine(
     solutionRoot,
     "Solutions",
-    "Days"
+    "years",
+    year.ToString()
 );
 
 string testDirectory = Path.Combine(
     solutionRoot,
     "Solutions.Tests",
-    "Days"
+    "years",
+    year.ToString()
 );
 
 string solverPath = Path.Combine(
