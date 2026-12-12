@@ -1,4 +1,7 @@
-﻿if (args.Length != 2)
+﻿//  Command below to run scaffolder
+//  dotnet run --project ./Solutions/Solutions.csproj <day> <year>
+
+if (args.Length != 2)
 {
     Console.Error.WriteLine("Usage: AoCScaffolder <day> <year>");
     return 1;

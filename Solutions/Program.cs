@@ -1,5 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using Solutions;
+using Solutions.Year2015;
 
 namespace AdventOfDotNet;
 

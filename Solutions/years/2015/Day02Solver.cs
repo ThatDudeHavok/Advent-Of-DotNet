@@ -1,6 +1,4 @@
-using System.Runtime.CompilerServices;
-
-namespace Solutions;
+namespace Solutions.Year2015;
 
 public class Day02Solver
 {
