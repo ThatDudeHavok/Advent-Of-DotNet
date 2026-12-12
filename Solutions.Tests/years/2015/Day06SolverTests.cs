@@ -1,6 +1,5 @@
-using Xunit;
 
-namespace Solutions;
+namespace Solutions.Year2015;
 
 public class Day06SolverTests
 {

@@ -1,10 +1,4 @@
-using System.Data.Common;
-using System.Data.SqlTypes;
-using System.Reflection.PortableExecutable;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography.X509Certificates;
-
-namespace Solutions;
+namespace Solutions.Year2015;
 
 public readonly record struct Coordinate(int X, int Y)
 {

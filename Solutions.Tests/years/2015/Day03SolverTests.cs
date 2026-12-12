@@ -1,4 +1,4 @@
-using Solutions;
+using Solutions.Year2015;
 
 public class Day03SolverTests
 {

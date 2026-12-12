@@ -1,3 +1,5 @@
+namespace Solutions.Year2015;
+
 public class Day04SolverTests
 {
     public static TheoryData<string, int> part01Theories =>

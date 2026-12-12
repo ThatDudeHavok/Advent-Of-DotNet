@@ -1,7 +1,7 @@
-using System.Net.Security;
 using System.Security.Cryptography;
 using System.Text;
-using Solutions;
+
+namespace Solutions.Year2015;
 
 public class Day04Solver
 {

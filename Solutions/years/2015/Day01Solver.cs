@@ -1,6 +1,4 @@
-using System.Diagnostics;
-
-namespace Solutions;
+namespace Solutions.Year2015;
 
 public class Day01Solver
 {
